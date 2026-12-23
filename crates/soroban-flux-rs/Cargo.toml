@@ -1,0 +1,28 @@
+[package]
+name = "soroban-flux-rs"
+description = "Vendored flux-rs (github.com/flux-rs/flux, MIT) — attrs re-export, assert/unreachable intrinsics, bitvec/defs macros"
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+repository.workspace = true
+
+# Keep upstream's library name: the vendored doc examples (and every
+# consumer, via the workspace's `flux-rs` dependency rename) refer to this
+# crate as `flux_rs`.
+[lib]
+name = "flux_rs"
+
+[dependencies]
+# Dependency-renamed so the vendored source keeps upstream's paths.
+flux-attrs = { package = "soroban-flux-attrs", path = "../soroban-flux-attrs", version = "0.1.0" }
+
+[package.metadata.flux]
+enabled = true
+
+# Vendored upstream source (see VENDORED.md): keep upstream's
+# lint posture, never this workspace's.
+[lints.rust]
+warnings = "allow"
+
+[lints.clippy]
+all = "allow"
